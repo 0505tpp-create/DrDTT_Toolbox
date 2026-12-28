@@ -1,12 +1,12 @@
 {
-  "version": "125",
-  "notes": "Tự dọn bản cũ khi bản mới khởi động thành công và các cửa sổ cũ đã đóng. Khôi phục khi khởi động lỗi. Chỉ tải tài nguyên thay đổi.",
+  "version": "125.2",
+  "notes": "Tối ưu đăng nhập, sao lưu trước đăng xuất, chuyển giữa các công cụ, giao diện và nhân vật Mập Xù.",
   "files": {
-    "index.html": "a9b7dd01a69d3d95ca688207b641af82148408d595769ebaeabe868cdbd9ef30",
+    "index.html": "678da94be27333cd775e5aa323bc0c74ed050d2689a0851d76a36b2645fd8ce4",
     "updates.js": "f44a16e4c67722cf4543ffd8a3bdb7130f502eeb45d2c90ab5992c57c1b6417c",
     "icon.svg": "0ba0dfc808931d71210a5e73b890da880759672275f337525f1524cf4bd952c0",
     "manifest.webmanifest": "56645f1ba4e21cebf14bdced3c372bebcb2ccda2c284a610fe05cae0742f195d",
-    "apps/cchls/index.html": "26693325da24798c0b248e9914562b0b4cfb9204a7ab8e916d27a4478c96b1d3",
+    "apps/cchls/index.html": "4986ca245cef33eb0872aeeaf87dcd66edee1f1157c51038bfaf5c0e441dea88",
     "apps/cchls/tools/article/bai/tang-kali-mau-chan-doan-xu-tri.html": "89ac6298ccb4951d46a3fd5c3d2d17740e34398f4b55b9afde0dbe2fc29e8cc0",
     "apps/cchls/tools/bomtiemdien.html": "e5ff48ec507246458057d71f88d6dbebd7daeb0586028dba344437cb09ffb458",
     "apps/cchls/tools/bunatri.html": "6873686d0a93354c2aa7eb62c0515d259968ef21e2170df58907d6b69c39cfea",

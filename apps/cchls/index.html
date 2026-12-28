@@ -429,12 +429,12 @@ function openTool(file) {
   if (!item) return;
   currentOpenFile = item.file;
   pushRecent(item.file);
-  renderQuickAccess();
   updateSubSaveBtn();
   const url = './tools/' + item.file;
   subTitle.textContent = item.ico + ' ' + item.title;
   subExtLink.href = url;
   subFrame.src = url;
+  requestAnimationFrame(renderQuickAccess);
   subViewer.classList.remove('hidden');
   document.documentElement.classList.add('tool-open');
   document.body.classList.add('tool-open');
@@ -462,7 +462,7 @@ function renderQuickAccess() {
           <span class="qa-name">${t.title}</span>
           <span class="qa-time">${relTime(r.ts)}</span>
         </span>
-        <button type="button" class="qa-rm" data-qa-star="${t.file}" title="${isSaved(t.file) ? 'Bỏ lưu' : 'Lưu công cụ'}">${isSaved(t.file) ? '★' : '☆'}</button>
+        <button type="button" class="qa-rm" data-qa-star="${t.file}" title="${saved.includes(t.file) ? 'Bỏ lưu' : 'Lưu công cụ'}">${saved.includes(t.file) ? '★' : '☆'}</button>
       </div>`;
     }).join('');
   } else {
@@ -519,17 +519,19 @@ const subSaveBtn = document.getElementById('subSaveBtn');
 if (subSaveBtn) subSaveBtn.addEventListener('click', () => {
   if (currentOpenFile) toggleSave(currentOpenFile);
 });
+const searchText=new Map(TOOLS.map(t=>[t.file,norm(t.title+' '+t.desc+' '+t.badge+' '+t.file)]));
 function render() {
+  const savedFiles=new Set(getSaved());
   const q = norm(search.value.trim());
   const list = TOOLS.filter(t => {
     if (activeCat !== 'all' && t.cat !== activeCat) return false;
     if (!q) return true;
-    return norm(t.title + ' ' + t.desc + ' ' + t.badge + ' ' + t.file).includes(q);
+    return searchText.get(t.file).includes(q);
   });
   countEl.textContent = list.length + ' / ' + TOOLS.length + ' công cụ';
   if (!list.length) { grid.innerHTML = '<div class="tool-empty">Không tìm thấy công cụ phù hợp.</div>'; return; }
   grid.innerHTML = list.map(t => {
-    const s = isSaved(t.file);
+    const s = savedFiles.has(t.file);
     return `
     <div role="button" tabindex="0" class="tool-card" data-file="${t.file}">
       <div class="tool-top">
